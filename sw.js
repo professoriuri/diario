@@ -1,7 +1,7 @@
-/* Service worker do diario.iuri.mat (v63). Abre sem internet.
+/* Service worker do diario.iuri.mat (v64). Abre sem internet.
    index.html: serve o que está guardado na hora e atualiza em segundo plano (a nova versão aparece na abertura seguinte).
    Só mexe em arquivos do próprio site; as chamadas ao Apps Script (outro endereço, método POST) passam direto. */
-const CACHE = 'diario-v63';
+const CACHE = 'diario-v64';
 const ARQ = ['./', 'index.html', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png', 'icons/favicon-32.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(ARQ.map(u => new Request(u, { cache: 'reload' })))).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith('diario-') && k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
