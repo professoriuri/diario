@@ -1,4 +1,4 @@
-# diario.iuri.mat (v68)
+# diario.iuri.mat (v69)
 
 Pasta publicada em https://diario.iuri.mat.br pelo GitHub Pages.
 
